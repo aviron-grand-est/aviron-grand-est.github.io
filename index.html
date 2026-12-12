@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classement jeunes Grand Est</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314245e'/%3E%3Cpath d='M4 20 L22 9 Q27 6 28 11 Q29 16 25 19 L7 23 Q3 24 4 20Z' fill='%232fb39b'/%3E%3C/svg%3E">
+<meta name="description" content="Classement des clubs du championnat jeunes de la Ligue Grand Est d'aviron : points par étape, résultats et barème.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#14245e;--teal:#2fb39b;--mist:#b4ccd8;--buoy:#ff7a1a;--lane:#ffd23f;--gold:#f2b705;--silver:#aeb9c7;--bronze:#cf8446;
+--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#0f1b3d,#e8eef7);--muted:light-dark(#56627f,#9fb0cc);
+--line:light-dark(#e2e8f0,#22325a);--panel:light-dark(#f3f6fa,#111d40);--hero:light-dark(#14245e,#0f1b47);
+--e1:light-dark(#14245e,#7d93e0);--e2:#2fb39b;--e3:light-dark(#86a9c2,#7fa6c0);--e4:light-dark(#4f6fd0,#4f6fd0);--e5:light-dark(#9adccd,#5fc7b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.015em}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* bandeau logo */
+.brand{background:#fff;border-bottom:1px solid #e2e8f0}
+.brand .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.brand img{height:54px;width:auto;display:block}
+.pdf{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#14245e;color:#fff;font-weight:600}
+.pdf:hover{background:#1d3380}.pdf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* bandeau : le plan d'eau */
+.hero{background:linear-gradient(180deg,#14245e 0%,#163177 100%);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+ background:repeating-radial-gradient(ellipse 140% 34px at 50% 0,transparent 0 14px,#fff 15px 16px,transparent 17px 30px)}
+.hero .w{position:relative;padding-block:26px 64px}
+.ctx{font-size:15px;color:#c6d3ea;margin:0 0 4px}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.lead{font-size:clamp(16px,1.8vw,19px);color:#dfe8f7;margin:0 0 22px;max-width:40em;text-wrap:pretty}
+.lead b{color:#fff}
+/* la course : un couloir par club */
+.race{display:grid;gap:6px;margin:0 0 30px}
+.lane{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(150px,210px);gap:12px;align-items:center}
+.lane .ln{font:800 18px/1 "Bricolage Grotesque",sans-serif;text-align:center;color:#c6d3ea}
+.lane:first-child .ln{color:var(--gold)}
+.water{position:relative;height:40px;border-radius:8px;background:rgba(255,255,255,.06);
+ box-shadow:inset 0 -3px 0 -1px transparent}
+.water:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;
+ background:radial-gradient(circle,var(--lane) 0 2.2px,transparent 2.6px) 0 0/16px 5px repeat-x,radial-gradient(circle,#fff 0 2.2px,transparent 2.6px) 8px 0/16px 5px repeat-x;opacity:.7}
+.boat{position:absolute;top:4px;left:calc(var(--x) * (100% - 64px) / 100);animation:row 1.4s cubic-bezier(.2,.75,.25,1) var(--d) both}
+.boat .blade{width:64px;height:32px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+@keyframes row{from{left:0}}
+.lane .who{line-height:1.2}
+.lane .who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .who span{font:800 17px "Bricolage Grotesque",sans-serif;color:var(--lane);font-variant-numeric:tabular-nums}
+.hero .more-l{display:inline-block;margin:-18px 0 26px 42px;color:#8fe0cf;font-weight:600;text-decoration:none;font-size:15px}
+.hero .more-l:hover{text-decoration:underline}
+/* les étapes : des bouées */
+.tl{display:grid;position:relative;padding-top:6px}
+.tl:before{content:"";position:absolute;left:var(--h);right:var(--h);top:16px;height:2px;background:repeating-linear-gradient(90deg,#b4ccd8 0 8px,transparent 8px 14px);opacity:.55}
+.tl .bar{position:absolute;left:var(--h);top:16px;height:3px;background:var(--teal);border-radius:2px}
+.st{position:relative;text-align:center;padding:0 4px}
+.st .dot{width:22px;height:22px;border-radius:50% 50% 45% 45%;margin:0 auto 8px;border:2px solid #b4ccd8;background:#163177;position:relative}
+.st.done .dot{background:var(--teal);border-color:var(--teal)}
+.st.done .dot:before{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.st.next .dot{background:var(--buoy);border-color:var(--buoy)}
+.st.next .dot:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--buoy);opacity:0;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.st b{display:block;font:700 15px/1.2 "Bricolage Grotesque",sans-serif}
+.st span{display:block;font-size:13px;color:#c6d3ea}
+.st.fut b{color:#c6d3ea}
+.st.next span:first-of-type{color:#ffb27a}
+.wave{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:36px;display:block}
+@media (prefers-reduced-motion:reduce){.boat{animation:none}.st.next .dot:after{animation:none}}
+/* onglets */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;border:0;background:none;min-height:52px;padding:0 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--ink);border-bottom-color:var(--buoy)}
+.tab.ext{margin-left:auto;display:inline-flex;align-items:center;text-decoration:none;color:var(--muted)}
+.tab.ext:hover{color:var(--ink)}
+main .w{padding-block:22px 40px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:14px}
+.head h2{margin:0;font-size:22px;line-height:1.2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* classement */
+.rk{display:grid;grid-template-columns:40px 64px minmax(200px,2fr) minmax(120px,1.6fr) repeat(5,58px) 68px;align-items:center;column-gap:10px}
+.rk.h{font-size:13px;color:var(--muted);padding:0 10px 8px;border-bottom:2px solid var(--ink)}
+.rk.h .c{text-align:right}
+.row{padding:9px 10px;border-bottom:1px solid var(--line)}
+.row:nth-child(even){background:var(--panel)}
+.pos{font:800 18px "Bricolage Grotesque",sans-serif;text-align:center}
+.pos.m{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:16px;color:#fff;background:var(--navy)}
+.pos.m1{background:var(--gold);color:#3b2a00}.pos.m2{background:var(--silver);color:#14245e}.pos.m3{background:var(--bronze);color:#fff}
+.blade{width:60px;height:30px;display:block}
+.club b{display:block;font-weight:600;line-height:1.25}
+.club small{font-size:13px;color:var(--muted)}
+.code{display:inline-block;font:700 12px/1 "Bricolage Grotesque",sans-serif;padding:3px 6px;border-radius:5px;background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--ink);margin-right:6px;letter-spacing:.02em}
+.code.q{background:none;border:1px dashed var(--muted);color:var(--muted);font-weight:600}
+.stack{display:flex;height:16px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--mist) 25%,transparent)}
+.stack span{height:100%}.stack span+span{box-shadow:inset 2px 0 var(--bg)}
+.c{text-align:right;font-variant-numeric:tabular-nums}
+.c small{display:block;font-size:13px;color:var(--muted)}
+.dash{color:var(--muted)}
+.tot{font:800 18px "Bricolage Grotesque",sans-serif;text-align:right}
+/* par étape */
+/* deux classements : participation (marine, vert d'eau) et mobilisation (orange bouée, jaune, framboise) */
+.mob{--e1:light-dark(#c2410c,#ff8a4c);--e2:#ff7a1a;--e3:light-dark(#e0a400,#ffd23f);--e4:light-dark(#b02e6f,#e57ab3);--e5:light-dark(#ffb27a,#ffc89e)}
+.switch{display:inline-flex;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin:4px 0 14px;flex-wrap:wrap}
+.switch button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;font-weight:600;color:var(--muted);cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.mob .switch button[aria-pressed="true"]{background:var(--buoy);color:#2b1300}
+.switch button:disabled{opacity:.45;cursor:default}
+.intro{max-width:46em;margin:0 0 6px;font-size:16px}
+.lead-m{margin:0 0 18px;font:700 clamp(19px,2.4vw,24px)/1.25 "Bricolage Grotesque",sans-serif;color:light-dark(#b8410d,#ff9d5c);text-wrap:balance}
+.mode:not(.mob) .intro{margin-bottom:18px}
+.mob .rk.h{border-bottom-color:var(--buoy)}
+.mob .tot{color:light-dark(#b8410d,#ff9d5c)}
+.nw{white-space:nowrap}
+.hero .switch.hs{float:right;margin:0 0 10px 16px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.hero .switch.hs button{min-height:38px;padding:0 14px;color:#c6d3ea}
+.hero .switch.hs button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.hero.mob .switch.hs button[aria-pressed="true"]{background:var(--buoy);color:#2b1300}
+.hero.mob .lane .who span{color:#ffb27a}
+.hero.mob .lane:first-child .ln{color:var(--buoy)}
+.hero.mob .tl .bar{background:var(--buoy)}
+@media (max-width:600px){.hero .switch.hs{float:none;margin:0 0 14px}.switch{display:grid;grid-template-columns:1fr 1fr;width:100%}.switch button{padding:0 6px;font-size:14px}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pick button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.pick button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pick button:disabled{opacity:.45;cursor:default}
+.bars .r{display:grid;grid-template-columns:60px minmax(130px,1fr) minmax(0,2.4fr) max-content;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.bars .t{height:22px;border-radius:4px;background:var(--e2);min-width:2px}
+.bars .lab{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .lab small{color:var(--muted);font-size:13px;margin-left:6px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+/* règlement */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:var(--bg)}
+.card h2{font-size:19px;margin:0 0 10px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.rule .p{font:800 26px "Bricolage Grotesque",sans-serif;color:var(--buoy);white-space:nowrap}
+.fig{position:relative;height:clamp(280px,40vw,460px)}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+table.ex{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+table.ex td{padding:6px 4px;border-top:1px solid var(--line)}
+table.ex td+td{text-align:right;font-variant-numeric:tabular-nums}
+/* participation et performances */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.filters input,.filters select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.filters input{flex:1 1 240px}
+.filters input:focus-visible,.filters select:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.cnt{font-size:14px;color:var(--muted);margin-left:auto}
+.tjw{overflow-x:auto}
+table.tj{width:100%;border-collapse:collapse;font-size:15px}
+.tj th{text-align:left;font-size:13px;color:var(--muted);font-weight:500;padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.tj td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tj tbody tr:nth-child(even){background:var(--panel)}
+.who b{display:block;font-weight:600}.who small{color:var(--muted);font-size:13px}
+.clc .cl{display:flex;gap:8px;align-items:center}
+.res b{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res small{display:block;font-size:13px;color:var(--muted)}
+.rg{display:inline-block;font:700 12px/1 "Bricolage Grotesque",sans-serif;padding:3px 6px;border-radius:5px;background:color-mix(in srgb,var(--teal) 18%,transparent);margin-bottom:3px;white-space:nowrap}
+.rg.p1{background:var(--teal);color:#fff}
+.nb{text-align:right;font:700 16px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.more{display:block;margin:14px auto 0;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.lst .r{display:grid;grid-template-columns:44px 60px minmax(0,1fr) max-content;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lst .r.sel{background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.cutl{margin:6px 0;padding:6px 10px;border-top:2px dashed var(--buoy);color:light-dark(#b8410d,#ff9d5c);font-weight:600;font-size:14px}
+.perf .wt{display:block}
+.duo{position:relative;display:block;width:60px;height:30px}
+.duo .blade{position:absolute;width:74%;height:auto;aspect-ratio:2/1;left:0;top:-5px}
+.duo .blade+.blade{left:26%;top:auto;bottom:-5px}
+.duo.n3 .blade{width:70%}.duo.n3 .blade:nth-child(2){left:15%;top:20%;bottom:auto}.duo.n3 .blade:nth-child(3){left:30%}
+.lst .perf{font:700 16px "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.lst .perf small{display:block;font:400 13px Inter,sans-serif;color:var(--muted)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+.cats button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600}
+.cats button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.note{font-size:14px;color:var(--muted);margin:-6px 0 14px}
+.quand{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:3px;font-size:14px}
+.quand li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:baseline}
+.quand b{font-weight:600;color:light-dark(#127a68,#5fd3bc);white-space:nowrap}
+.quand-l{display:block;font-size:14px;margin-top:2px}
+@media (max-width:600px){td.mo{display:none}.quand li{grid-template-columns:7em minmax(0,1fr)}}
+main a{color:light-dark(#127a68,#5fd3bc);font-weight:600;text-underline-offset:3px}
+.foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:min(92vw,520px);display:none;z-index:9}
+@media (max-width:980px){.rk{grid-template-columns:40px 56px minmax(130px,1.2fr) minmax(90px,1.6fr) 64px}.rk .e{display:none}.blade{width:56px}}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+@media (max-width:600px){
+.brand img{height:34px}.pdf span{display:none}.pdf{padding:0 12px}
+.rk{grid-template-columns:34px 44px minmax(0,1fr) 58px;row-gap:6px}.rk .bar{grid-column:3/5;grid-row:2}.rk.h .bar{display:none}
+.blade{width:44px;height:22px}.pos{font-size:16px}.pos.m{width:28px;height:28px;font-size:14px}
+.bars .r{grid-template-columns:44px minmax(0,1fr) auto;row-gap:4px}.bars .t{grid-column:1/4;grid-row:2}
+.tj thead{display:none}.tj tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:10px 6px;border-bottom:1px solid var(--line)}.tj td{border:0;padding:0}.tj td.who{grid-column:1/3;grid-row:1}.tj td.nb{grid-column:3;grid-row:1}.tj td.clc{grid-column:1/4}.tj td.res::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}
+.lst .r{grid-template-columns:30px 44px minmax(0,1fr);gap:4px 10px}.duo{width:44px;height:22px}
+.lst .perf{grid-column:3;text-align:left;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;white-space:normal}.lst .perf small{display:inline}
+.tl{grid-template-columns:1fr!important;gap:10px;padding-top:0}.tl:before,.tl .bar{display:none}
+.st{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:12px;align-items:center;text-align:left;padding:0}
+.st .dot{margin:0}.st b{font-size:15px}.st span{font-size:13px}.st span:first-of-type{display:none}.st.next span:first-of-type{display:none}
+.st.next b:after{content:" · la prochaine";font:600 13px Inter,sans-serif;color:#ffb27a}
+.lane{grid-template-columns:22px minmax(0,1fr);row-gap:2px}.lane .who{grid-column:2;display:flex;gap:8px;align-items:baseline;justify-content:space-between;margin-top:6px}.lane .who span{font-size:15px}
+.water{height:32px}.boat .blade{width:50px;height:25px}.boat{left:calc(var(--x) * (100% - 50px) / 100);top:3px}.hero .more-l{margin-left:34px}}
+</style>
+</head>
+<body>
+<div class="brand"><div class="w"><img id="logo" alt="FFAviron Grand Est" width="560" height="152"><button class="pdf" id="pdf" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>PDF du classement</span></button></div></div>
+<header class="hero"><div class="w" id="hero"></div><svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C150 4 300 4 450 18 S750 34 900 16 S1100 4 1200 14 V34 H0Z" fill="var(--bg)"/></svg></header>
+<nav class="tabs" aria-label="Vues"><div class="w" id="tabs"></div></nav>
+<main><div class="w" id="view"></div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="data/classement.js"></script>
+<script>
+{
+/* ===== DONNÉES =====
+   En production : data/saison.json, data/clubs.json, data/participations.json, produits chaque nuit
+   par la CI à partir du Google Sheet de la Ligue. Ici : exemple tiré du classement provisoire 2025-2026
+   (étapes 1 à 3), nombres de jeunes déduits des points du barème. */
+/* Données : data/classement.js, produit par scripts/build_data.py depuis le classeur de la Ligue. */
+const DATA=window.DATA;
+const LOGO="data:image/jpeg;base64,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";
+
+/* ===== CALCULS ===== */
+const pts=n=>{let p=0,prev=0;for(const b of DATA.bareme){const k=Math.min(n,b.jusqua)-prev;if(k>0)p+=k*b.points;prev=b.jusqua;}return p;};
+const E=DATA.etapes,ECOL=E.map((e,i)=>`var(--e${i+1})`);
+const fr=n=>n.toLocaleString("fr-FR");
+/* ex aequo : par ville (« Basse-Ham », « Gérardmer »…), puis par nom quand deux clubs partagent une ville */
+const parVille=(a,b)=>(a.ville||a.nom).localeCompare(b.ville||b.nom,"fr",{sensitivity:"base"})||a.nom.localeCompare(b.nom,"fr");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const ranking=()=>{const L=DATA.clubs.map(c=>{const p=DATA.participations[c.id]||{};const by={};let tot=0,jeunes=0;
+  for(const e of E){const n=p[e.id]||0;by[e.id]={n,p:n?pts(n):0};jeunes+=n;tot+=by[e.id].p;}return {c,by,tot,jeunes};});
+ L.sort((a,b)=>b.tot-a.tot||parVille(a.c,b.c));L.forEach(o=>o.r=1+L.filter(x=>x.tot>o.tot).length);return L;};
+const RK=ranking(),done=E.filter(e=>e.courue).length,MAX=Math.max(1,RK[0].tot);
+/* mobilisation : à chaque étape, 1 point par % des jeunes licenciés du club présents (100 au plus) */
+const mobil=()=>{const L=DATA.clubs.filter(c=>c.effectif>0).map(c=>{const p=DATA.participations[c.id]||{};const by={};let tot=0,jeunes=0;
+  for(const e of E){const n=p[e.id]||0;by[e.id]={n,p:Math.min(100,Math.round(n/c.effectif*100))};jeunes+=n;tot+=by[e.id].p;}return {c,by,tot,jeunes};});
+ L.sort((a,b)=>b.tot-a.tot||parVille(a.c,b.c));L.forEach(o=>o.r=1+L.filter(x=>x.tot>o.tot).length);return L;};
+const RKM=mobil(),MAXM=Math.max(1,RKM[0]?.tot||0),SANS=DATA.clubs.filter(c=>!(c.effectif>0));
+let mode=location.hash==="#mobilisation"&&RKM.length?"m":"p";
+const nomCourt=c=>DATA.clubs.filter(x=>x.ville===c.ville).length>1?c.nom:c.ville;
+const liste=a=>a.length>1?a.slice(0,-1).join(", ")+" et "+a.at(-1):a[0]||"";
+
+/* ===== PALETTES (d'après la table des livrées de c2-fun) ===== */
+const COL={blanc:"#ffffff",rouge:"#d71f2e",noir:"#151515",jaune:"#f6d20a",bleu:"#1f4fbf","bleu ciel":"#36a9e1",vert:"#1d8a3e"};
+const col=s=>COL[s.trim()]||s.trim();
+/* Pelle « hachoir » (big blade) dessinée en 80×40 : collet à gauche, bout à droite. */
+const MK={haut:'<rect width="80" height="20"/>',bas:'<rect y="20" width="80" height="20"/>',
+ collet:'<rect width="24" height="40"/>',bande:'<rect x="40" width="10" height="40"/>',
+ "avant-pointe":'<rect x="58" width="6" height="40"/>',pointe:'<rect x="64" width="16" height="40"/>',
+ "pointe-large":'<rect x="56" width="24" height="40"/>',"pointe-fine":'<rect x="72" width="8" height="40"/>',
+ filet:'<rect x="44" width="3" height="40"/>',"filet-pointe":'<rect x="66" width="3" height="40"/>',
+ filets:'<rect x="61" width="2" height="40"/><rect x="65" width="2" height="40"/><rect x="69" width="2" height="40"/>',
+ "liseré":'<polygon points="0,8.6 74,-0.6 80,-0.6 80,3.6 74,3.6 0,12.8"/>',
+ diagonale:'<polygon points="24,40 36,40 62,0 50,0"/>',"contre-diagonale":'<polygon points="24,0 36,0 62,40 50,40"/>',
+ chevron:'<polygon points="56,0 69,0 53,20 69,40 56,40 40,20"/>',triangle:'<polygon points="80,0 80,40 52,20"/>',
+ ecartele:'<rect x="42" width="38" height="20"/><rect y="20" width="42" height="20"/>',
+ "chevron-large":'<polygon points="49,0 69,0 47,20 69,40 49,40 27,20"/>',
+ echarpe:'<polygon points="16,0 30,0 56,40 42,40"/>',"filet-echarpe":'<polygon points="35,0 38.5,0 64.5,40 61,40"/>',
+ "bande-oblique":'<polygon points="27,0 42,0 62,40 47,40"/>',biais:'<polygon points="0,0 56,0 18,40 0,40"/>',
+ "biais-manche":'<polygon points="12,0 22,0 32,40 22,40"/>',
+ "chevron-milieu":'<polygon points="45,0 59,0 47,20 59,40 45,40 33,20"/>',
+ "bandes-larges":'<rect x="21" width="14" height="40"/><rect x="48" width="14" height="40"/>',
+ "filet-long":'<polygon points="0,12.4 80,18.6 80,22 0,14.4"/>',
+ tiers:'<rect x="30" width="24" height="40"/>',
+ diag1:'<polygon points="20,40 27,40 82,2 82,-5"/>',diag2:'<polygon points="27,40 34,40 82,9 82,2"/>',
+ fleche:'<polygon points="59,9 65.5,3.4 80,3.4 80,14.6 65.5,14.6"/>',"fleche-coeur":'<polygon points="63.5,9 67.5,6.2 80,6.2 80,11.8 67.5,11.8"/>',
+ rayures:'<rect x="24" width="4" height="40"/><rect x="34" width="4" height="40"/><rect x="44" width="4" height="40"/><rect x="54" width="4" height="40"/><rect x="64" width="4" height="40"/>'};
+const BLADE="M0.4 11.4Q0.4 9.9 2.2 9.6L69.6 1.3Q73.4 0.9 73.8 3.6Q75.6 19.5 76 36Q76.1 39 73.2 39L18.6 38.6Q15.2 38.5 13.6 35.3Q9.4 23.6 1.8 17.6Q0.4 16.6 0.4 15Z";
+let bid=0;
+const blade=(lv,solid)=>{const id="b"+(++bid);const [base,marks]=(lv||"").split("|");const unk=!base;
+ const m=(marks||"").split(",").filter(Boolean).map(t=>{t=t.trim();const i=t.indexOf(" ");const k=t.slice(0,i),c=t.slice(i+1);return MK[k]?`<g fill="${esc(col(c))}">${MK[k]}</g>`:"";}).join("");
+ return `<svg xmlns="http://www.w3.org/2000/svg" class="blade" viewBox="0 0 80 40" width="240" height="120" role="img" aria-label="${unk?"Palette à renseigner":"Palette du club"}"><clipPath id="${id}"><path d="${BLADE}"/></clipPath>`
+ +`<g clip-path="url(#${id})"><rect width="80" height="40" fill="${unk?(solid?"#eef2f6":"var(--panel)"):esc(col(base))}"/>${m}${unk?"":'<polygon points="0,11.6 46,14.4 0,15.4" fill="#000" opacity=".16"/>'}</g>`
+ +`<path d="${BLADE}" fill="none" stroke="${unk?(solid?"#8a96ab":"var(--muted)"):"#6f7d98"}" stroke-width="${unk?1:.7}" ${unk?'stroke-dasharray="3 2"':""} stroke-linejoin="round"/></svg>`;};
+const codeChip=c=>c.code?`<span class="code">${esc(c.code)}</span>`:`<span class="code q" title="Code FFAviron à compléter">${esc(c.id)} ?</span>`;
+
+/* ===== RÉSULTATS NOMINATIFS ===== */
+/* équipage mixte : les pelles des clubs, rangées en décalé comme au râtelier */
+const pelles=ids=>ids.length<2?blade(clubOf(ids[0]).livree):`<span class="duo n${Math.min(ids.length,3)}" role="img" aria-label="Équipage mixte : ${esc(ids.map(i=>clubOf(i).nom).join(", "))}">${ids.slice(0,3).map(i=>blade(clubOf(i).livree)).join("")}</span>`;
+/* petit calendrier d'une étape : une ligne par date (« sam. 5 déc. », lieux), à partir de l'onglet sites */
+const jourFr=s=>s.jour?new Date(s.jour+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}).replace(/^(\S+) 1 /,"$1 1er "):(s.date||"").replace(/ \d{4}$/,"");
+const quand=e=>{const S=(DATA.sites[e.id]||[]).slice().sort((a,b)=>(a.jour||"9").localeCompare(b.jour||"9"));
+ if(!S.some(s=>s.date))return e.lieux?`<small class="quand-l">${esc(e.lieux)}</small>`:"";const G=new Map();for(const s of S){const d=jourFr(s);G.set(d,[...(G.get(d)||[]),s.id])}
+ return `<ul class="quand">${[...G].map(([d,l])=>`<li><b>${esc(d)||"date à venir"}</b><span>${esc(l.join(", "))}</span></li>`).join("")}</ul>`;};
+const CLUB=Object.fromEntries(DATA.clubs.map(c=>[c.id,c]));
+const clubOf=id=>CLUB[id]||{id,code:id||"",nom:(DATA.externes[id]||{}).nom||id||"",ville:"",livree:""};
+const RES=DATA.resultats,ERUN=E.filter(e=>e.courue&&(DATA.sites[e.id]||[]).length);
+const CATN={"U12H4Yx+":"U12","U15F4Yx+":"U15 filles","U15H4Yx+":"U15 garçons","U15M4Yx+":"U15 mixte"};
+const catN=k=>{const j=/^J(\d\d)([FH])$/.exec(k);if(j)return `J${j[1]} ${j[2]==="F"?"filles":"garçons"}`;
+ return CATN[k]||{U15F:"U15 filles",U15H:"U15 garçons",U15M:"U15 mixte",U12:"U12",U12F:"U12 filles",U12H:"U12 garçons"}[k]||k;};
+const EPN={"1000 m":"1000 m","500 m":"500 m","60 s":"60 secondes","relais":"Relais 8×250 m"},epN=k=>EPN[k]||k;
+const EPO=["1000 m","500 m","60 s","relais"],epO=k=>{const i=EPO.indexOf(k);return i<0?9:i;};
+/* temps « 4:08.6 » → secondes ; perf affichée */
+const secs=t=>{const m=/^(\d+):(\d\d(?:\.\d+)?)$/.exec(t||"");return m?+m[1]*60+ +m[2]:null;};
+const perf=r=>r.t1?esc(r.t1):r.m?`${r.m} m${r.w?`<small class="wt">${Math.round(r.w)} W</small>`:""}`:"–";
+const val=r=>r.ep==="60 s"?(r.m?-r.m:null):secs(r.t1);
+const catSort=(a,b)=>(a.startsWith("U12")||/^J1[01]/.test(a)?1:0)-(b.startsWith("U12")||/^J1[01]/.test(b)?1:0)||a.localeCompare(b);
+const ATH=[],AK={};
+for(const r of RES){r.nb=RES.filter(x=>x.etape===r.etape&&x.site===r.site&&x.ep===r.ep&&x.cat===r.cat&&!x.hc).length;
+ for(const m of r.rameurs){const k=[m.club,m.nom,m.prenom,m.sexe,m.age].join("|");let a=AK[k];
+  if(!a)ATH.push(a=AK[k]={nom:m.nom,prenom:m.prenom,club:m.club,age:m.age,sexe:m.sexe,res:[]});a.res.push(r);}}
+ATH.sort((a,b)=>a.nom.localeCompare(b.nom,"fr")||a.prenom.localeCompare(b.prenom,"fr"));
+const nomJ=a=>a.prenom?`${a.nom} ${a.prenom}`:a.nom,ord=n=>n===1?"1er":n+"e";
+const placeTxt=r=>r.hc?"hors classement":r.place?`${ord(r.place)}/${r.nb}`:"";
+
+/* ===== VUES ===== */
+const hero=()=>{const Mo=mode==="m",R=Mo?RKM:RK,[a,b]=R,nxt=E.find(e=>!e.courue),N=E.length,half=50/N;
+ const pct=done?((done-1)/(N-1))*(100-2*half):0,top=R.filter(o=>o.tot>0).slice(0,5),M=Math.max(1,top[0]?.tot||1);
+ const la=n=>`<span class="nw">${(/^[aeiouéèê]/i.test(n)?"l'":"la ")+esc(n)}</span>`,MOIS={"janv.":"janvier","févr.":"février","mars":"mars","avr.":"avril","mai":"mai","juin":"juin","juil.":"juillet","sept.":"septembre","oct.":"octobre","nov.":"novembre","déc.":"décembre"};
+ const apres=done>1?`Après ${done} étapes`:`Après ${la(E[0].nom)}`,mois=m=>MOIS[m.split(" ")[0]]||m;
+ /* nom court : la ville, sauf si deux clubs classés partagent la même */
+ const court=o=>(DATA.clubs.filter(c=>c.ville===o.c.ville).length>1?o.c.nom:o.c.ville).replace(/-/g,"‑");
+ const ex=R.filter(o=>o.tot===a?.tot),fin=!nxt;let titre,phrase;const moy=a?Math.round(a.tot/Math.max(1,done)):0;
+ if(Mo&&a&&a.tot){const L=ex.map(court),liste=L.length>2?L.slice(0,-1).join(", ")+" et "+L.at(-1):L.join(" et ");
+  const part=done>1?`en moyenne ${moy} % de ${ex.length>1?"leurs":"ses"} jeunes à chaque étape`:`${moy} % de ${ex.length>1?"leurs":"ses"} jeunes`;
+  if(ex.length>1){titre=`${esc(liste)} ${fin?"terminent":"sont"} à égalité !`;phrase=`${apres}, ils ont fait venir ${part}.`;}
+  else{titre=fin?`${esc(court(a))} remporte la mobilisation !`:`${esc(court(a))} mobilise le mieux !`;
+   phrase=`${fin?"Au terme des "+E.length+" étapes":apres}, <b>${esc(a.c.nom)}</b> a fait venir ${part}${moy>=100?"\u00a0: tout le club était là":""}. ${fr(a.tot-b.tot)} point${a.tot-b.tot>1?"s":""} d'avance sur ${esc(b.c.nom)}.`;}}
+ else
+ if(!a||!a.tot){titre="La saison va commencer !";phrase="Chaque jeune qui rame fera gagner des points à son club.";}
+ else if(ex.length>1){const L=ex.map(court),liste=L.length>2?L.slice(0,-1).join(", ")+" et "+L.at(-1):L.join(" et ");
+  titre=`${esc(liste)} ${fin?"terminent":"sont"} à égalité !`;phrase=`${apres}, ${ex.length} clubs se partagent la tête avec ${fr(a.tot)} points.`;}
+ else{titre=fin?`${esc(court(a))} remporte le championnat !`:`${esc(court(a))} mène la course !`;
+  phrase=`${fin?"Au terme des "+E.length+" étapes":apres}, <b>${esc(a.c.nom)}</b> ${fin?"termine avec":"compte"} ${fr(a.tot-b.tot)} point${a.tot-b.tot>1?"s":""} d'avance sur ${esc(b.c.nom)}.`;}
+ return `<p class="ctx">Championnat jeunes de la ${esc(DATA.saison.ligue)}, saison ${esc(DATA.saison.nom.replace(/^.*?(\d{4}-\d{4})$/,"$1"))}</p>
+ ${RKM.length?`<div class="switch hs" role="group" aria-label="Type de classement"><button type="button" data-m="p" aria-pressed="${!Mo}">Participation</button><button type="button" data-m="m" aria-pressed="${Mo}">Mobilisation</button></div>`:""}
+ <h1>${titre}</h1>
+ <p class="lead">${phrase}${nxt?` ${done?"Prochaine":"Première"} étape : ${la(nxt.nom)}, en ${esc(mois(nxt.mois))}.`:""}</p>
+ <div class="race" role="img" aria-label="Les 5 premiers clubs : ${top.map(o=>esc(o.c.nom)+" "+o.tot+" points").join(", ")}">${top.map((o,i)=>`<div class="lane" style="--x:${(o.tot/M*100).toFixed(1)};--d:${200+i*110}ms"><span class="ln">${o.r}</span><div class="water"><div class="boat">${blade(o.c.livree,true)}</div></div><div class="who"><b>${esc(o.c.nom)}</b><span>${fr(o.tot)} pts</span></div></div>`).join("")}</div>
+ <a class="more-l" href="#${Mo?"mobilisation":"classement"}" data-go="classement">Voir les ${R.length} clubs</a>
+ <div class="tl" style="grid-template-columns:repeat(${N},minmax(0,1fr));--h:${half}%"><div class="bar" style="width:${pct}%"></div>${E.map((e,i)=>`<div class="st ${e.courue?"done":e===nxt?"next":"fut"}"><div class="dot"></div><b>${esc(e.nom)}</b><span>${e===nxt?"la prochaine":"étape "+(i+1)}</span><span>${esc(e.mois)}</span></div>`).join("")}</div>`;};
+
+const phraseM=()=>{const L=RKM.filter(o=>o.tot>0);if(!done||!L.length)return "";const top=L.filter(o=>o.tot===L[0].tot),moy=Math.round(L[0].tot/done);
+ const qui=liste(top.map(o=>esc(nomCourt(o.c))));return `<p class="lead-m">${top.length>1?`${qui}, à égalité en tête`:`${qui} en tête`} : ${done>1?`en moyenne ${moy} % de ses jeunes à chaque étape`:`${moy} % de ${top.length>1?"leurs":"ses"} jeunes à ${E[0].nom.match(/^[aeiouéèê]/i)?"l'":"la "}${esc(E[0].nom)}`}${moy>=100?(top.length>1?", tous les jeunes étaient là !":", tout le club était là !"):"."}</p>`;};
+const vClassement=()=>{const M=mode==="m",L=M?RKM:RK,MX=M?MAXM:MAX;
+ return `<div class="mode${M?" mob":""}">
+ <div class="switch" role="group" aria-label="Type de classement"><button type="button" data-m="p" aria-pressed="${!M}">Points de participation</button><button type="button" data-m="m" aria-pressed="${M}"${RKM.length?"":" disabled"}>Points de mobilisation</button></div>
+ <p class="intro">${M?"Ici, c'est la part des jeunes du club qui compte : venir avec 100 % de ses jeunes rapporte 100 points par étape, quelle que soit la taille du club. Petit club ou grand club, tout le monde a sa chance !":"Chaque jeune qui rame rapporte des points à son club, quel que soit son résultat : plus on vient nombreux, plus on marque."}</p>
+ ${M?phraseM():""}
+ <div class="head"><h2>${M?"Classement de mobilisation":"Classement des clubs"}</h2><div class="legend">${E.map((e,i)=>`<span><i style="background:${ECOL[i]}"></i>É${i+1} ${esc(e.nom)}</span>`).join("")}</div></div>
+ <div class="rk h"><span>Place</span><span></span><span>Club</span><span class="bar">Points par étape</span>${E.map((e,i)=>`<span class="c e">É${i+1}</span>`).join("")}<span class="c">Total</span></div>
+ <div>${L.map(o=>`<div class="rk row"><div class="pos${o.r<=3&&o.tot>0?" m m"+o.r:""}">${o.r}</div>${blade(o.c.livree)}
+ <div class="club"><b>${esc(o.c.nom)}</b><small>${codeChip(o.c)}${esc(o.c.ville)}${M?` · ${o.c.effectif} licenciés`:""}</small></div>
+ <div class="bar"><div class="stack" style="width:${(o.tot/MX*100).toFixed(1)}%" title="${o.jeunes} participations">${E.map((e,i)=>o.by[e.id].p?`<span style="width:${(o.by[e.id].p/o.tot*100).toFixed(2)}%;background:${ECOL[i]}"></span>`:"").join("")}</div></div>
+ ${E.map(e=>{const b=o.by[e.id];return `<div class="c e">${b.n?`${b.p}<small>${M?b.n+"/"+o.c.effectif:b.n+" j."}</small>`:`<span class="dash">–</span>`}</div>`;}).join("")}
+ <div class="tot num">${fr(o.tot)}</div></div>`).join("")}</div>
+ ${M?`<p class="note">Points de mobilisation : à chaque étape, le pourcentage des jeunes licenciés du club qui sont venus (100 points au plus). Effectifs déclarés par les clubs pour la saison.${SANS.length?` Pas encore d'effectif : ${esc(liste(SANS.map(c=>c.nom)))}.`:""}</p>`:""}</div>`;};
+
+let cur=E.filter(e=>e.courue).pop()?.id||E[0].id;
+const vEtape=()=>{const e=E.find(x=>x.id===cur),i=E.indexOf(e);
+ const L=RK.map(o=>({c:o.c,...o.by[e.id]})).filter(x=>x.n).sort((a,b)=>b.n-a.n||parVille(a.c,b.c));const mx=L[0]?.n||1;
+ return `<div class="pick" role="group" aria-label="Étape">${E.map((x,k)=>`<button type="button" data-e="${x.id}" class="${x.id===cur?"on":""}" ${x.courue?"":"disabled"}>É${k+1} ${esc(x.nom)}</button>`).join("")}</div>
+ <div class="head"><h2>Étape ${i+1} · ${esc(e.nom)}, ${esc(e.mois)}</h2><div class="legend">${e.lieux?esc(e.lieux)+" · ":""}${L.reduce((s,x)=>s+x.n,0)} jeunes engagés · ${L.length} clubs</div></div>
+ ${L.length?`<div class="bars">${L.map(x=>`<div class="r">${blade(x.c.livree)}<div class="club"><b>${esc(x.c.nom)}</b><small>${codeChip(x.c)}</small></div><div class="t" style="width:${(x.n/mx*100).toFixed(1)}%;background:${ECOL[i]}"></div><div class="lab"><b>${x.n} jeunes</b><small>${x.p} pts</small></div></div>`).join("")}</div>`:`<div class="empty">Résultats publiés après l'étape.</div>`}`;};
+
+const vRegle=()=>{const ex=[1,4,8,9,12,16,17,25,33];const B=DATA.bareme;
+ return `<div class="grid2"><div class="card"><h2>Chaque jeune compte</h2><p>À chaque étape, chaque jeune qui rame fait gagner des points à son club, quel que soit son résultat. On additionne les cinq étapes : pour gagner, il faut venir nombreux, et à chaque étape.</p>
+ ${B.map((b,k)=>`<div class="rule"><span class="p">${b.points} pts</span><div>par jeune ${k?`de ${B[k-1].jusqua+1} à ${b.jusqua}`:`jusqu'à ${b.jusqua}`}${k===B.length-1?` (plafond : ${b.jusqua} jeunes, ${fr(pts(b.jusqua))} pts)`:""}</div></div>`).join("")}
+ <table class="ex"><tbody>${ex.map(n=>`<tr><td>${n} jeune${n>1?"s":""}</td><td><b>${fr(pts(n))}</b> pts</td></tr>`).join("")}</tbody></table></div>
+ <div class="card"><h2>Les 8 premiers valent de l'or</h2><p style="margin-top:0;color:var(--muted)">Points d'une étape selon le nombre de jeunes engagés</p><div class="fig"><svg id="curve" aria-label="Courbe du barème"></svg></div></div></div>
+ <div class="grid2" style="margin-top:28px"><div class="card"><h2>Les cinq rendez-vous</h2><table class="ex"><tbody>${E.map((e,i)=>`<tr><td><b>${esc(e.nom)}</b><br><small style="color:var(--muted)">Étape ${i+1} · ${esc(e.court)}</small>${quand(e)}</td><td style="white-space:nowrap"${(DATA.sites[e.id]||[]).some(x=>x.date)?' class="mo"':""}>${esc(e.mois)}</td></tr>`).join("")}</tbody></table></div>
+ <div class="card"><h2>Et au niveau national</h2><p>La Fédération publie un classement jeunes de tous les clubs français, qui reprend ces étapes.</p>
+ <p><a href="${esc(DATA.saison.national)}" rel="noopener">Classement national jeunes FFAviron</a></p></div></div>
+ <div class="grid2 mob" style="margin-top:28px"><div class="card"><h2>Le classement de mobilisation</h2><p>Un second classement pour que les petits clubs aient leur chance : à chaque étape, un club marque autant de points que le pourcentage de ses jeunes licenciés qui sont venus.</p>
+ <table class="ex"><tbody><tr><td>Tous les jeunes du club sont là</td><td class="num"><b>100</b> pts</td></tr><tr><td>26 jeunes venus sur 32</td><td class="num"><b>81</b> pts</td></tr><tr><td>4 jeunes venus sur 4</td><td class="num"><b>100</b> pts</td></tr><tr><td>Club absent</td><td class="num"><b>0</b> pt</td></tr></tbody></table>
+ <p style="color:var(--muted);font-size:14px">On additionne les cinq étapes : 500 points au maximum. Le classement des clubs reste le classement officiel de la Ligue.</p></div></div>`;};
+
+const drawCurve=()=>{const s=document.getElementById("curve");if(!s)return;const W=s.clientWidth,H=s.clientHeight,m={l:44,r:16,t:14,b:30},N=36,Y=480;
+ const x=n=>m.l+(W-m.l-m.r)*n/N,y=p=>H-m.b-(H-m.t-m.b)*p/Y;let d="";for(let n=0;n<=N;n++)d+=(n?"L":"M")+x(n).toFixed(1)+" "+y(pts(n)).toFixed(1);
+ const tk=W<520?[0,8,16,32]:[0,8,16,24,32];
+ s.innerHTML=[0,120,240,360,480].map(p=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(p)+4}" text-anchor="end">${p}</text>`).join("")
+ +tk.map(n=>`<text x="${x(n)}" y="${H-8}" text-anchor="middle">${n}</text>`).join("")
+ +`<path d="${d}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>`
+ +[8,16].map(n=>`<circle cx="${x(n)}" cy="${y(pts(n))}" r="5" fill="var(--navy)" stroke="var(--bg)" stroke-width="2"/><text x="${x(n)+8}" y="${y(pts(n))+18}">${n} jeunes : ${pts(n)} pts</text>`).join("");};
+const curveObs=new ResizeObserver(drawCurve);
+
+let sub="res",q="",fc="",fk="",fs="",lim=60,ce=ERUN.at(-1)?.id,si="",ck="",ek="",gE="1000 m",gS="F",gA="",gSi="",gC="";
+const filt=()=>{const k=q.trim().toLowerCase();return ATH.filter(a=>(!fc||a.club===fc||(!a.club&&a.res.some(r=>r.clubs.includes(fc))))
+ &&(!fk||a.res.some(r=>(r.ep?r.ep+" "+r.cat:r.cat)===fk))&&(!fs||a.res.some(r=>r.site===fs))
+ &&(!k||(nomJ(a)+" "+clubOf(a.club||"").nom+" "+(a.club||"")+" "+a.res.map(r=>r.eq).join(" ")).toLowerCase().includes(k)));};
+const rowsJ=()=>{const L=filt();return {n:L.length,html:L.slice(0,lim).map(a=>{const r=a.res[0],c=a.club?clubOf(a.club):null;
+ return `<tr><td class="who"><b>${esc(nomJ(a))}</b><small>${[a.age,a.sexe==="F"?"fille":a.sexe==="H"?"garçon":""].filter(Boolean).join(" · ")||"&nbsp;"}</small></td>
+ <td class="clc" data-l="Club">${c?`<div class="cl">${blade(c.livree)}<div><b style="font-weight:500">${esc(c.nom)}</b><br>${codeChip(c)}</div></div>`:`<span style="color:var(--muted)">à préciser (${esc(r.eq)})</span>`}</td>
+ <td data-l="Site">${esc(r.site)}</td><td data-l="Épreuve">${a.res.map(x=>esc(x.ep?epN(x.ep)+" · "+catN(x.cat):catN(x.cat))).join("<br>")}</td>
+ <td class="res" data-l="Résultat">${a.res.map(x=>`<span class="rg${x.place===1&&!x.hc?" p1":""}">${placeTxt(x)}</span><b>${perf(x)}</b>`).join("<br>")}</td></tr>`;}).join("")};};
+const vJeunes=()=>{const R=rowsJ(),S=DATA.sites[ce]||[],e=E.find(x=>x.id===ce),RE=RES.filter(r=>r.etape===ce),GE=RE.some(r=>r.ep==="1000 m"||r.ep==="500 m"||r.ep==="60 s");
+ if(sub==="ge"&&!GE)sub="res";
+ const pickE=ERUN.length>1?`<div class="pick" role="group" aria-label="Étape">${ERUN.map(x=>`<button type="button" data-ce="${x.id}" class="${x.id===ce?"on":""}">É${E.indexOf(x)+1} ${esc(x.nom)}</button>`).join("")}</div>`:"";
+ const head=pickE+`<div class="pick" role="group" aria-label="Affichage"><button type="button" data-s="res" class="${sub==="res"?"on":""}">Par course</button>${GE?`<button type="button" data-s="ge" class="${sub==="ge"?"on":""}">Classement Grand Est</button>`:""}<button type="button" data-s="jeunes" class="${sub==="jeunes"?"on":""}">Trouve ton nom</button></div>`;
+ if(sub==="ge")return head+vGE(RE,S);
+ if(sub==="res"){const st=S.find(x=>x.id===si)||S.find(x=>RE.some(r=>r.site===x.id))||S[0],L=RE.filter(r=>r.site===st.id);
+  const eps=[...new Set(L.filter(r=>r.ep).map(r=>r.ep))].sort((a,b)=>epO(a)-epO(b));if(eps.length&&!eps.includes(ek))ek=eps[0];
+  const LE=eps.length?L.filter(r=>r.ep===ek):L;
+  const ks=[...new Set(LE.map(r=>r.cat))].sort(catSort);if(!ks.includes(ck))ck=ks[0]||"";
+  const C=LE.filter(r=>r.cat===ck).sort((a,b)=>(a.hc-b.hc)||(a.place??999)-(b.place??999)||(val(a)??1e9)-(val(b)??1e9));
+  const ind=C.length&&C.every(r=>r.rameurs.length===1)&&!!ek;
+  return head+`<div class="pick" role="group" aria-label="Site">${S.map(x=>`<button type="button" data-si="${esc(x.id)}" class="${x.id===st.id?"on":""}">${esc(x.nom)}</button>`).join("")}</div>
+  ${st.mesure?`<p class="note">${esc(e.nom)} · ${esc(st.mesure)}</p>`:""}
+  ${eps.length>1?`<div class="pick" role="group" aria-label="Épreuve">${eps.map(k=>`<button type="button" data-ek="${esc(k)}" class="${k===ek?"on":""}">${esc(epN(k))}</button>`).join("")}</div>`:""}
+  ${ks.length?`<div class="cats" role="group" aria-label="Catégorie">${ks.map(k=>`<button type="button" data-ck="${esc(k)}" class="${k===ck?"on":""}">${esc(catN(k))}</button>`).join("")}</div>
+  <div class="head"><h2>${esc(st.nom)} · ${esc(ek?epN(ek)+" · ":"")}${esc(catN(ck))}</h2><div class="legend">${ind?`${C.length} jeune${C.length>1?"s":""}`:`${C.length} équipage${C.length>1?"s":""}${ek?"":" · 4 de couple yolette barré"}`}</div></div>
+  <div class="lst">${C.map(r=>`<div class="r"><div class="pos${!r.hc&&r.place<=3?" m m"+r.place:""}">${r.hc?"HC":r.place??"–"}</div>${pelles(r.clubs)}
+  <div class="club"><b>${r.rameurs.map(m=>esc(nomJ(m))).join(" · ")}</b>
+  <small>${r.clubs.map(c=>codeChip(clubOf(c))).join("")}${ind?esc(r.rameurs[0].age||""):esc(ek?"":r.eq)}${r.barreur?` · barreur : ${esc(nomJ(r.barreur))}`:""}</small></div>
+  <div class="perf">${perf(r)}<small>${esc(r.hc?"hors classement":r.t2||(ek?"":st.t1))}</small></div></div>`).join("")}</div>`
+  :`<div class="empty">${RE.length?"Résultats à venir pour ce site.":"Pas de résultats pour ce site."}</div>`}`;}
+ const sitesE=[...new Set(RES.map(r=>r.site))],cats=[...new Set(RES.map(r=>r.ep?r.ep+" "+r.cat:r.cat))].sort();
+ return head+` <div class="filters"><input id="q" type="search" placeholder="Tape ton nom, ton club ou ton équipage" value="${esc(q)}" aria-label="Rechercher">
+ <select id="fc" aria-label="Club"><option value="">Tous les clubs</option>${DATA.clubs.filter(c=>ATH.some(a=>a.club===c.id)).map(c=>`<option value="${esc(c.id)}"${c.id===fc?" selected":""}>${esc(c.nom)}</option>`).join("")}</select>
+ <select id="fs" aria-label="Site"><option value="">Tous les sites</option>${sitesE.map(x=>`<option${x===fs?" selected":""}>${esc(x)}</option>`).join("")}</select>
+ <select id="fk" aria-label="Épreuve"><option value="">Toutes les épreuves</option>${cats.map(k=>`<option value="${esc(k)}"${k===fk?" selected":""}>${esc(k.includes(" ")&&/^(1000 m|500 m|60 s|relais) /.test(k)?epN(k.replace(/ [^ ]+$/,""))+" · "+catN(k.split(" ").pop()):catN(k))}</option>`).join("")}</select>
+ <span class="cnt" id="cnt">${R.n} jeunes</span></div>
+ <div class="tjw"><table class="tj"><thead><tr><th>Jeune</th><th>Club</th><th>Site</th><th>Épreuve</th><th>Résultat</th></tr></thead><tbody id="tjb">${R.html}</tbody></table></div>
+ <button type="button" class="more" id="more" ${R.n>lim?"":"hidden"}>Afficher plus (${Math.max(0,R.n-lim)} restants)</button>`;};
+/* classement Grand Est d'une épreuve individuelle, tous sites confondus ; les clubs invités sont affichés sans place */
+const SEL=16,VOIR_SEL=new URLSearchParams(location.search).has("selection");
+const vGE=(RE,S)=>{const eps=EPO.filter(k=>k!=="relais"&&RE.some(r=>r.ep===k));if(!eps.includes(gE))gE=eps[0];
+ const all=RE.filter(r=>r.ep===gE&&r.rameurs.length===1).map(r=>({r,a:r.rameurs[0],c:r.clubs[0]||r.rameurs[0].club||""}));
+ const ages=[...new Set(all.map(x=>x.a.age).filter(Boolean))].sort();if(gA&&!ages.includes(gA))gA="";
+ const L=all.filter(x=>(!gS||x.a.sexe===gS)&&(!gA||x.a.age===gA)&&(!gSi||x.r.site===gSi)&&(!gC||x.c===gC));
+ const ok=L.filter(x=>val(x.r)!=null).sort((a,b)=>val(a.r)-val(b.r)||a.a.nom.localeCompare(b.a.nom,"fr")),ko=L.filter(x=>val(x.r)==null);
+ let rg=0,prev=null,k=0;for(const x of ok){if(!DATA.externes[x.c]){k++;if(val(x.r)!==prev){rg=k;prev=val(x.r);}x.rg=rg;}else x.rg=null;}
+ const cut=VOIR_SEL&&gE==="1000 m"&&gS&&!gA&&!gSi&&!gC,cutV=cut?ok.filter(x=>x.rg&&x.rg<=SEL).map(x=>val(x.r)).pop():null;
+ const attente=S.filter(x=>!RE.some(r=>r.site===x.id)).map(x=>x.nom);
+ const pill=(id,v,cur,lab)=>`<button type="button" data-${id}="${esc(v)}" class="${v===cur?"on":""}">${esc(lab)}</button>`;
+ const row=x=>`<div class="r${cut&&x.rg&&x.rg<=SEL?" sel":""}"><div class="pos${x.rg&&x.rg<=3?" m m"+x.rg:""}" ${x.rg?"":'title="Club invité, hors classement de la Ligue"'}>${x.rg??"inv."}</div>${pelles(x.r.clubs.length?x.r.clubs:[x.c])}
+  <div class="club"><b>${esc(nomJ(x.a))}</b><small>${x.c?codeChip(clubOf(x.c)):`<span class="code q">club à préciser</span>`}${esc([x.a.age,x.a.sexe==="F"?"fille":x.a.sexe==="H"?"garçon":"",x.r.site].filter(Boolean).join(" · "))}</small></div>
+  <div class="perf">${perf(x.r)}<small>${x.r.place?`${x.r.place===1?(x.a.sexe==="F"?"1re":"1er"):x.r.place+"e"} ${x.a.age?"des "+esc(x.a.age):""} à ${esc(x.r.site)}`:""}</small></div></div>`;
+ return `<p class="intro">${gE==="60 s"?"Tous les jeunes de la Ligue sur 60 secondes, tous sites confondus : la plus grande distance d'abord.":`Tous les jeunes de la Ligue sur ${esc(gE)}, tous sites confondus : le meilleur temps d'abord.`}${cut?` Les ${SEL} premi${gS==="F"?"ères filles":"ers garçons"} sont surligné${gS==="F"?"e":""}s.`:""}</p>
+ ${attente.length?`<p class="note">Classement provisoire : en attente des résultats de ${esc(liste(attente))}.</p>`:""}
+ ${eps.length>1?`<div class="pick" role="group" aria-label="Épreuve">${eps.map(k=>pill("ge",k,gE,epN(k))).join("")}</div>`:""}
+ <div class="cats" role="group" aria-label="Sexe">${pill("gs","F",gS,"Filles")}${pill("gs","H",gS,"Garçons")}${pill("gs","",gS,"Tous")}</div>
+ <div class="cats" role="group" aria-label="Âge">${pill("ga","",gA,"Tous les âges")}${ages.map(v=>pill("ga",v,gA,v)).join("")}</div>
+ <div class="filters"><select id="gsi" aria-label="Site"><option value="">Tous les sites</option>${S.filter(x=>all.some(y=>y.r.site===x.id)).map(x=>`<option value="${esc(x.id)}"${x.id===gSi?" selected":""}>${esc(x.nom)}</option>`).join("")}</select>
+ <select id="gc" aria-label="Club"><option value="">Tous les clubs</option>${[...new Set(all.map(x=>x.c))].filter(Boolean).map(c=>clubOf(c)).sort((a,b)=>a.nom.localeCompare(b.nom,"fr")).map(c=>`<option value="${esc(c.id)}"${c.id===gC?" selected":""}>${esc(c.nom)}</option>`).join("")}</select>
+ <span class="cnt">${ok.length} classé${ok.length>1?"s":""}</span></div>
+ <div class="head"><h2>${esc(epN(gE))} · ${esc(gS==="F"?"filles":gS==="H"?"garçons":"filles et garçons")}${gA?" · "+esc(gA):""}</h2></div>
+ ${L.length?`<div class="lst">${ok.map(x=>(cut&&cutV!=null&&x.rg&&x.rg>SEL&&!ok.some(y=>y.rg&&y.rg>SEL&&ok.indexOf(y)<ok.indexOf(x))?`<div class="cutl">Sélection Grand Est : les ${SEL} premi${gS==="F"?"ères":"ers"} au-dessus</div>`:"")+row(x)).join("")}
+ ${ko.map(x=>`<div class="r"><div class="pos">–</div>${pelles(x.r.clubs.length?x.r.clubs:[x.c])}<div class="club"><b>${esc(nomJ(x.a))}</b><small>${x.c?codeChip(clubOf(x.c)):""}${esc(x.r.site)}</small></div><div class="perf">–<small>${esc(x.r.t2||"sans temps")}</small></div></div>`).join("")}</div>`
+ :`<div class="empty">Aucun résultat pour ces filtres.</div>`}`;};
+const refreshJ=()=>{const R=rowsJ();document.getElementById("tjb").innerHTML=R.html;document.getElementById("cnt").textContent=R.n+" jeune"+(R.n>1?"s":"");
+ const m=document.getElementById("more");m.hidden=R.n<=lim;m.textContent=`Afficher plus (${Math.max(0,R.n-lim)} restants)`;};
+
+/* ===== RENDU ===== */
+const TABS=[["classement","Classement"],["etapes","Étape par étape"],["jeunes","Résultats"],["reglement","Comment marquer des points"]];
+let tab=(location.hash||"").slice(1);if(tab==="mobilisation")tab="classement";if(!TABS.some(t=>t[0]===tab))tab="classement";
+const render=()=>{document.getElementById("tabs").innerHTML=TABS.map(t=>`<button type="button" class="tab ${t[0]===tab?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("")+`<a class="tab ext" href="${esc(DATA.saison.national)}" rel="noopener">Classement national ↗</a>`;
+ document.getElementById("view").innerHTML=(tab==="classement"?vClassement():tab==="etapes"?vEtape():tab==="jeunes"?vJeunes():vRegle())
+ +`<div class="foot">Mise à jour du ${new Date(DATA.saison.maj+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}.</div>`;
+ curveObs.disconnect();const s=document.getElementById("curve");if(s)curveObs.observe(s);};
+document.getElementById("tabs").addEventListener("click",ev=>{const b=ev.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;history.replaceState(null,"","#"+tab);render();});
+document.getElementById("view").addEventListener("click",ev=>{const t=ev.target;let b;
+ if(b=t.closest("[data-e]")){if(b.disabled)return;cur=b.dataset.e;render();}
+ else if(b=t.closest("[data-s]")){sub=b.dataset.s;render();}
+ else if(b=t.closest("[data-si]")){si=b.dataset.si;ck="";render();}
+ else if(b=t.closest("[data-ce]")){ce=b.dataset.ce;si="";ck="";ek="";render();}
+ else if(b=t.closest("[data-ek]")){ek=b.dataset.ek;ck="";render();}
+ else if(b=t.closest("[data-ge]")){gE=b.dataset.ge;render();}
+ else if(b=t.closest("[data-gs]")){gS=b.dataset.gs;render();}
+ else if(b=t.closest("[data-ga]")){gA=b.dataset.ga;render();}
+ else if(b=t.closest("[data-ck]")){ck=b.dataset.ck;render();}
+ else if(b=t.closest("[data-m]")){if(b.disabled)return;setMode(b.dataset.m);}
+ else if(t.id==="more"){lim+=60;refreshJ();}});
+document.getElementById("view").addEventListener("change",ev=>{const t=ev.target;if(t.id==="gsi"){gSi=t.value;render();}else if(t.id==="gc"){gC=t.value;render();}});
+document.getElementById("view").addEventListener("input",ev=>{const t=ev.target;if(t.id==="q")q=t.value;else if(t.id==="fc")fc=t.value;else if(t.id==="fk")fk=t.value;else if(t.id==="fs")fs=t.value;else return;lim=60;refreshJ();});
+const setMode=m=>{if(m==="m"&&!RKM.length)return;mode=m;if(tab==="classement")history.replaceState(null,"","#"+(m==="m"?"mobilisation":"classement"));renderHero();render();};
+window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(t==="mobilisation"&&RKM.length){tab="classement";mode="m";renderHero();render();}else if(TABS.some(x=>x[0]===t)){tab=t;if(t==="classement"&&mode!=="p"){mode="p";renderHero();}render();}});
+document.getElementById("logo").src=LOGO;
+const renderHero=()=>{const h=document.getElementById("hero");h.innerHTML=hero();h.closest(".hero").classList.toggle("mob",mode==="m");};
+renderHero();
+document.getElementById("hero").addEventListener("click",ev=>{const m=ev.target.closest("[data-m]");if(m){setMode(m.dataset.m);return;}const b=ev.target.closest("[data-go]");if(!b)return;ev.preventDefault();tab=b.dataset.go;history.replaceState(null,"","#"+(tab==="classement"&&mode==="m"?"mobilisation":tab));render();document.querySelector(".tabs").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
+render();
+
+/* ===== EXPORT PDF ===== */
+const toast=t=>{const el=document.getElementById("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display="none",4500);};
+/* Ouvert en local (file://), Chrome ignore le nom de fichier d'un lien blob: et enregistre un nom
+   aléatoire sans extension. Dans ce cas on passe par une data: URL, dont le nom est respecté. */
+/* jsPDF ne dessine pas le SVG : chaque pelle est rendue en PNG (240×120) juste avant l'export. */
+const bladePng=lv=>new Promise(res=>{const img=new Image();img.onload=()=>{try{const c=document.createElement("canvas");c.width=240;c.height=120;c.getContext("2d").drawImage(img,0,0,240,120);res(c.toDataURL("image/png"));}catch(e){res(null);}};
+ img.onerror=()=>res(null);img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(blade(lv,true));});
+const savePdf=(d,name)=>{if(location.protocol!=="file:"){d.save(name);return;}
+ const a=document.createElement("a");a.href=d.output("datauristring",{filename:name});a.download=name;document.body.appendChild(a);a.click();a.remove();};
+document.getElementById("pdf").addEventListener("click",async()=>{const J=window.jspdf&&window.jspdf.jsPDF;if(!J){toast("Le module PDF n'a pas pu se charger. Vérifiez la connexion.");return;}
+ const M=mode==="m"&&tab==="classement",L=M?RKM:RK;
+ const PNG=await Promise.all(L.map(o=>bladePng(o.c.livree)));
+ const d=new J({orientation:"landscape",unit:"mm",format:"a4"}),W=297,x0=14,NAVY=[20,36,94],TEAL=[47,179,155],MIST=[180,204,216];
+ d.setFillColor(...NAVY);d.rect(0,0,W,4,"F");d.setFillColor(...(M?[255,122,26]:TEAL));d.rect(W*.72,0,W*.28,4,"F");
+ const lh=13,lw=lh*560/152;d.addImage(LOGO,"JPEG",x0,9,lw,lh);
+ const tx=x0+lw+8;d.setTextColor(...NAVY);d.setFont("helvetica","bold");d.setFontSize(16);d.text((M?"Classement de mobilisation · ":"Classement des clubs · ")+DATA.saison.nom,tx,15);
+ d.setFont("helvetica","normal");d.setFontSize(10);d.text(DATA.saison.ligue+" · classement provisoire après "+done+" étape"+(done>1?"s":"")+" · édité le "+new Date().toLocaleDateString("fr-FR"),tx,21);
+ d.autoTable({startY:28,theme:"grid",margin:{left:x0,right:x0},
+  head:[["Place","","Code","Club"].concat(E.map((e,i)=>"É"+(i+1)+" "+e.nom),["Total"])],
+  body:L.map(o=>[String(o.r),"",o.c.code||o.c.id+" ?",o.c.nom].concat(E.map(e=>{const b=o.by[e.id];return b.n?b.p+" · "+(M?b.n+"/"+o.c.effectif:b.n+" j."):"-";}),[String(o.tot)])),
+  styles:{font:"helvetica",fontSize:9.5,cellPadding:{top:0.8,bottom:0.8,left:1.4,right:1.4},minCellHeight:7.4,textColor:[15,27,61],lineColor:MIST,valign:"middle"},
+  headStyles:{fillColor:NAVY,textColor:255,halign:"center",fontSize:8},alternateRowStyles:{fillColor:[243,246,250]},
+  columnStyles:Object.assign({0:{halign:"center",cellWidth:14,fontStyle:"bold"},1:{cellWidth:20},2:{halign:"center",cellWidth:16},3:{cellWidth:52}},...E.map((e,i)=>({[i+4]:{halign:"center",cellWidth:(269-122)/E.length}})),{[E.length+4]:{halign:"center",fontStyle:"bold",cellWidth:20}}),
+  didDrawCell:h=>{if(h.section==="body"&&h.column.index===1){const im=PNG[h.row.index];if(im){const w=13,hh=6.5;d.addImage(im,"PNG",h.cell.x+(h.cell.width-w)/2,h.cell.y+(h.cell.height-hh)/2,w,hh);}}},
+  didParseCell:h=>{if(h.section==="body"&&h.column.index>=4&&h.column.index<E.length+4&&h.cell.raw!=="-"){h.cell.styles.fontSize=8.5;h.cell.styles.lineHeightFactor=1.05;}if(h.section==="body"&&h.column.index===2&&!L[h.row.index].c.code){h.cell.styles.textColor=[138,150,171];h.cell.styles.fontStyle="italic";}if(h.column.index===E.length+4){if(h.section==="head")h.cell.styles.fillColor=M?[255,122,26]:TEAL;else h.cell.styles.fillColor=M?[255,236,220]:[222,244,239];}},
+  didDrawPage:()=>{d.setFontSize(8);d.setTextColor(86,98,127);d.text(M?"Points de mobilisation : à chaque étape, % des jeunes licenciés du club présents (26/32 = 81 points ; 100 au plus). Effectifs déclarés par les clubs.":"j. = jeunes engagés. Barème : "+DATA.bareme.map((b,k)=>b.points+" pts par jeune "+(k?"de "+(DATA.bareme[k-1].jusqua+1)+" à "+b.jusqua:"jusqu'à "+b.jusqua)).join(", ")+".",x0,200);}});
+ try{savePdf(d,(M?"Mobilisation-jeunes-Grand-Est-":"Classement-jeunes-Grand-Est-")+DATA.saison.nom.slice(-9)+".pdf");toast("PDF généré.");}catch(e){toast("Le téléchargement a été bloqué par le navigateur.");}});
+}
+</script>
+</body>
+</html>
